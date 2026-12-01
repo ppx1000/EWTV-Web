@@ -2585,3 +2585,14 @@ body.js-enabled .capacity-card.reveal.is-visible:hover {
 @media (max-width: 480px) {
   #kontakt .contact-picker { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Center the send action beside the topic grid, below the introduction. */
+@media (min-width: 761px) {
+  #kontakt .contact-card { row-gap: 8px; }
+  #kontakt .contact-card > div { display: contents; }
+  #kontakt .contact-card > div > .eyebrow,
+  #kontakt .contact-card > div > h2,
+  #kontakt .contact-card > div > p { grid-column: 1 / -1; }
+  #kontakt .contact-picker { grid-column: 1; margin-top: 4px; }
+  #kontakt .mail-button { grid-column: 2; align-self: center; }
+}
