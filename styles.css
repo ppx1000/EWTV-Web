@@ -2621,27 +2621,27 @@ body.js-enabled .capacity-card.reveal.is-visible:hover {
 @media (max-width: 760px) {
   #angebot .offer-choice-group { grid-template-columns: minmax(0, 1fr); }
   #angebot .offer-choices {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    flex-wrap: wrap;
-    margin-inline: 0;
-    padding: 4px 0;
-    overflow: visible;
-    scroll-snap-type: none;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-inline: -8px;
+    padding: 8px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
   }
   #angebot .offer-choice,
   #angebot #offer-kleinkinder-tab,
   #angebot #offer-erwachsene-tab,
   #angebot #offer-wirbelsaeule-tab {
-    width: 100%;
-    min-width: 0;
+    flex: 0 0 auto;
+    width: auto;
     min-height: 48px;
-    white-space: normal;
-    transform: none;
+    white-space: nowrap;
+    scroll-snap-align: start;
   }
-  #angebot .offer-choice:hover { transform: none; }
+  /* Leave room for the raised buttons and focus outline inside the scroll area. */
+  #angebot .offer-choice:hover { transform: translateY(-3px); }
   #angebot::before { inset-inline: -8px; }
-}
-@media (max-width: 360px) {
-  #angebot .offer-choices { grid-template-columns: minmax(0, 1fr); }
 }
