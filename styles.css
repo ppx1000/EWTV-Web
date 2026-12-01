@@ -276,6 +276,8 @@ button {
 .hero h1 {
   width: min(780px, 100%);
   margin: 0;
+  font-family: "UnifrakturMaguntia", "Times New Roman", serif;
+  font-weight: 400;
   font-size: clamp(3.5rem, 8vw, 7.6rem);
   line-height: 0.9;
   letter-spacing: 0;
@@ -2492,4 +2494,94 @@ body.js-enabled .capacity-card.reveal.is-visible:hover {
 
   /* Keep both final adult choices aligned in the same two-column row. */
   #kontakt-wirbelsaeule { grid-column: auto; }
+}
+
+/* Back navigation remains available during the quiz and on the result. */
+.quiz-back {
+  position: absolute;
+  left: 24px;
+  bottom: 16px;
+  min-height: 44px;
+  padding: 8px 18px;
+  color: var(--green-900);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.quiz-back:focus-visible {
+  outline: 3px solid var(--green-500);
+  outline-offset: 3px;
+}
+.quiz-back[hidden], .quiz-restart[hidden] { display: none; }
+.finder-controls { padding-bottom: 80px; }
+
+.directions-map { margin-top: 24px; }
+.directions-map h4 { margin: 0 0 12px; font-size: 1.1rem; }
+.directions-map iframe {
+  display: block;
+  width: 100%;
+  height: 360px;
+  border: 0;
+  border-radius: 8px;
+}
+@media (max-width: 600px) {
+  .directions-map iframe { height: 280px; }
+}
+
+/* Keep the title high and the availability notice at the lower right. */
+@media (min-width: 921px) {
+  .hero-content { padding: 260px 0 110px; }
+  .hero h1 { position: relative; top: -70px; }
+  /* User-approved placement: preserve the description and action positions unless explicitly requested. */
+  .hero-copy, .hero-actions { position: relative; top: 60px; }
+  .capacity-card {
+    position: absolute;
+    right: max(24px, calc((100vw - 1120px) / 2));
+    bottom: 110px;
+    width: min(360px, calc(100% - 48px));
+    margin: 0;
+  }
+}
+
+/* Compact contact area with naturally sized topic buttons. */
+#kontakt.contact-section { padding-bottom: 24px; }
+#kontakt .contact-card {
+  width: min(1120px, 100%);
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 18px 22px;
+  gap: 20px;
+}
+#kontakt .contact-card h2 { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.15; }
+#kontakt .contact-card .eyebrow { margin: 0 0 6px; }
+#kontakt .contact-card > div > p:not(.eyebrow) { margin: 8px 0; font-size: .9rem; }
+#kontakt .contact-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+#kontakt .contact-picker button {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 11px;
+  font-size: .85rem;
+  line-height: 1.3;
+}
+#kontakt .mail-button {
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 16px;
+  font-size: .85rem;
+  white-space: normal;
+}
+@media (max-width: 760px) {
+  #kontakt .contact-card { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; }
+  #kontakt .mail-button { justify-self: start; }
+}
+
+@media (max-width: 760px) {
+  #kontakt .contact-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  #kontakt .contact-picker { grid-template-columns: minmax(0, 1fr); }
 }

@@ -65,7 +65,7 @@ const finderMail = document.querySelector("[data-finder-mail]");
 const quizSteps = document.querySelectorAll("[data-quiz-step]");
 const quizTrack = document.querySelector("[data-quiz-track]");
 const quizProgressItems = document.querySelectorAll("[data-quiz-progress]");
-const quizNextButtons = document.querySelectorAll("[data-quiz-next]");
+const quizBack = document.querySelector("[data-quiz-back]");
 const quizRestart = document.querySelector("[data-quiz-restart]");
 const finderResult = document.querySelector("[data-finder-result]");
 const finderPlaceholder = document.querySelector("[data-finder-placeholder]");
@@ -162,7 +162,7 @@ const updateMailLink = (group) => {
     mailLink.textContent = 'Allgemeine Anfrage senden';
     return;
   }
-  const waitlist = ['Kleinkinderturnstunde', 'Kinderturnen', 'Jugendturnen'].includes(group);
+  const waitlist = ['Kleinkinderturnen 4–6 Jahre', 'Kinderturnen', 'Jugendturnen'].includes(group);
   const subject = (waitlist ? 'Wartelisten-Anfrage ' : 'Anfrage ') + group;
   const body = [
     'Liebes EWTV-Team,', '',
@@ -261,25 +261,10 @@ let activeQuizStep = 0;
 let quizIsComplete = false;
 
 const quizPromptByStep = [
-  "Wählen Sie zuerst das Alter aus.",
-  "Wählen Sie aus, was beim Training im Vordergrund stehen soll.",
-  "Geben Sie an, wie viel Trainingserfahrung Sie oder Ihr Kind mitbringen."
+  "Wähle zuerst das Alter aus.",
+  "Wähle aus, was beim Training im Vordergrund stehen soll.",
+  "Wie viel Trainingserfahrung hast du oder hat dein Kind schon?"
 ];
-
-const getQuizButtonsForStep = (stepIndex) => {
-  if (stepIndex === 0) return ageGroupButtons;
-  if (stepIndex === 1) return goalButtons;
-  return experienceButtons;
-};
-
-const updateQuizNextButton = (stepIndex) => {
-  const step = document.querySelector(`[data-quiz-step="${stepIndex}"]`);
-  const nextButton = step?.querySelector("[data-quiz-next]");
-  if (!nextButton) return;
-
-  const hasAnswer = Array.from(getQuizButtonsForStep(stepIndex)).some((button) => button.classList.contains("is-active"));
-  nextButton.disabled = !hasAnswer;
-};
 
 const setQuizStep = (nextStep) => {
   activeQuizStep = Math.min(Math.max(nextStep, 0), quizSteps.length - 1);
@@ -306,7 +291,8 @@ const setQuizStep = (nextStep) => {
 
   finderResult?.classList.toggle("is-complete", quizIsComplete);
   quizTrack?.classList.toggle("is-complete", quizIsComplete);
-  updateQuizNextButton(activeQuizStep);
+  if (quizBack) quizBack.hidden = quizIsComplete || activeQuizStep === 0;
+  if (quizRestart) quizRestart.hidden = !quizIsComplete;
 };
 
 const completeQuiz = () => {
@@ -322,7 +308,9 @@ const answerQuizStep = (buttons, selectedButton) => {
   });
   if (buttons === ageGroupButtons) syncQuizGoals();
   updateFinder();
-  updateQuizNextButton(activeQuizStep);
+  if (activeQuizStep >= quizSteps.length - 1) completeQuiz();
+  else setQuizStep(activeQuizStep + 1);
+  focusQuizStep();
 };
 
 const resetQuiz = () => {
@@ -330,9 +318,6 @@ const resetQuiz = () => {
   [...ageGroupButtons, ...goalButtons, ...experienceButtons].forEach((button) => {
     button.classList.remove("is-active");
     button.setAttribute('aria-pressed', 'false');
-  });
-  quizNextButtons.forEach((button) => {
-    button.disabled = true;
   });
   syncQuizGoals();
   updateFinder();
@@ -377,18 +362,24 @@ experienceButtons.forEach((button) => {
   });
 });
 
-quizNextButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    if (button.disabled) return;
-    if (activeQuizStep >= quizSteps.length - 1) {
-      completeQuiz();
-      return;
-    }
-    setQuizStep(activeQuizStep + 1);
-  });
+const focusQuizStep = () => {
+  const target = quizIsComplete ? finderTitle : quizSteps[activeQuizStep]?.querySelector("h3");
+  if (!target) return;
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+};
+
+quizBack?.addEventListener("click", () => {
+  const previousStep = quizIsComplete ? quizSteps.length - 1 : activeQuizStep - 1;
+  quizIsComplete = false;
+  setQuizStep(previousStep);
+  focusQuizStep();
 });
 
-quizRestart?.addEventListener("click", resetQuiz);
+quizRestart?.addEventListener("click", () => {
+  resetQuiz();
+  focusQuizStep();
+});
 
 updateFinder();
 setQuizStep(0);
