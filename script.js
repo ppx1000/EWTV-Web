@@ -263,7 +263,7 @@ let quizIsComplete = false;
 const quizPromptByStep = [
   "Wähle zuerst das Alter aus.",
   "Wähle aus, was beim Training im Vordergrund stehen soll.",
-  "Wie viel Trainingserfahrung hast du oder hat dein Kind schon?"
+  "Wie viel Trainingserfahrung hast Du oder hat Dein Kind schon?"
 ];
 
 const setQuizStep = (nextStep) => {
