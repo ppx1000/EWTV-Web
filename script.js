@@ -301,19 +301,33 @@ const completeQuiz = () => {
   setQuizStep(activeQuizStep);
 };
 
+let quizAdvanceTimer;
+let quizAdvancePending = false;
+const cancelQuizAdvance = () => {
+  window.clearTimeout(quizAdvanceTimer);
+  quizAdvancePending = false;
+};
+
 const answerQuizStep = (buttons, selectedButton) => {
+  if (quizAdvancePending) return;
   buttons.forEach((item) => {
     item.classList.toggle("is-active", item === selectedButton);
     item.setAttribute('aria-pressed', String(item === selectedButton));
   });
   if (buttons === ageGroupButtons) syncQuizGoals();
   updateFinder();
-  if (activeQuizStep >= quizSteps.length - 1) completeQuiz();
-  else setQuizStep(activeQuizStep + 1);
-  focusQuizStep();
+  quizAdvancePending = true;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  quizAdvanceTimer = window.setTimeout(() => {
+    quizAdvancePending = false;
+    if (activeQuizStep >= quizSteps.length - 1) completeQuiz();
+    else setQuizStep(activeQuizStep + 1);
+    focusQuizStep();
+  }, reducedMotion ? 0 : 280);
 };
 
 const resetQuiz = () => {
+  cancelQuizAdvance();
   quizIsComplete = false;
   [...ageGroupButtons, ...goalButtons, ...experienceButtons].forEach((button) => {
     button.classList.remove("is-active");
@@ -370,6 +384,7 @@ const focusQuizStep = () => {
 };
 
 quizBack?.addEventListener("click", () => {
+  cancelQuizAdvance();
   const previousStep = quizIsComplete ? quizSteps.length - 1 : activeQuizStep - 1;
   quizIsComplete = false;
   setQuizStep(previousStep);
