@@ -2533,8 +2533,8 @@ body.js-enabled .capacity-card.reveal.is-visible:hover {
 @media (min-width: 921px) {
   .hero-content { padding: 260px 0 110px; }
   .hero h1 { position: relative; top: -70px; }
-  /* User-approved placement: preserve the description and action positions unless explicitly requested. */
-  .hero-copy, .hero-actions { position: relative; top: 0; }
+  /* Move only the description and actions visually; keep layout and notice fixed. */
+  .hero-copy, .hero-actions { position: relative; transform: translateY(-60px); }
   .capacity-card {
     position: absolute;
     right: max(24px, calc((100vw - 1120px) / 2));
