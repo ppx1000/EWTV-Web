@@ -276,8 +276,6 @@ button {
 .hero h1 {
   width: min(780px, 100%);
   margin: 0;
-  font-family: "Inter", Arial, sans-serif;
-  font-weight: 800;
   font-size: clamp(3.5rem, 8vw, 7.6rem);
   line-height: 0.9;
   letter-spacing: 0;
