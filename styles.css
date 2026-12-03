@@ -2534,7 +2534,7 @@ body.js-enabled .capacity-card.reveal.is-visible:hover {
   .hero-content { padding: 260px 0 110px; }
   .hero h1 { position: relative; top: -70px; }
   /* User-approved placement: preserve the description and action positions unless explicitly requested. */
-  .hero-copy, .hero-actions { position: relative; top: 60px; }
+  .hero-copy, .hero-actions { position: relative; top: 0; }
   .capacity-card {
     position: absolute;
     right: max(24px, calc((100vw - 1120px) / 2));
