@@ -162,16 +162,16 @@ const updateMailLink = (group) => {
     mailLink.textContent = 'Allgemeine Anfrage senden';
     return;
   }
-  const waitlist = ['Kleinkinderturnen 4–6 Jahre', 'Kinderturnen', 'Jugendturnen'].includes(group);
-  const subject = (waitlist ? 'Wartelisten-Anfrage ' : 'Anfrage ') + group;
+  const waitlist = ['Kleinkinderturnen 4-6 Jahre', 'Kinderturnen', 'Jugendturnen'].includes(group);
+  const subject = (waitlist ? 'Wartelisten-Anfrage ' : 'Schnuppern: ') + group;
   const body = [
     'Liebes EWTV-Team,', '',
     waitlist ? 'ich möchte mich bzw. mein Kind gerne auf die Warteliste setzen lassen.'
-      : 'ich interessiere mich für das folgende Training und möchte gerne weitere Informationen erhalten.',
+      : 'ich möchte gerne bei der folgenden Gruppe schnuppern und bitte um einen Termin für eine Schnupperstunde.',
     '', 'Name:', ...(waitlist ? ['Alter:'] : []), 'Gewünschte Gruppe: ' + group, '', 'Vielen Dank!'
   ].join('\r\n');
   mailLink.href = 'mailto:office@ewtv.at?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  mailLink.textContent = waitlist ? 'Warteliste anfragen' : 'Training anfragen';
+  mailLink.textContent = waitlist ? 'Warteliste anfragen' : 'Schnuppern';
 };
 const selectContact = button => {
   contactButtons.forEach(item => {
@@ -355,7 +355,7 @@ const updateFinder = () => {
     finderExtra.textContent = times + (condition ? ' · ' + condition : '') + competitionNote;
   }
   finderMail.href = `#kontakt-${key}`;
-  finderMail.textContent = ['kleinkinder', 'kinder', 'jugend'].includes(key) ? 'Warteliste anfragen' : 'Training anfragen';
+  finderMail.textContent = ['kleinkinder', 'kinder', 'jugend'].includes(key) ? 'Warteliste anfragen' : 'Schnuppern';
 };
 
 ageGroupButtons.forEach((button) => {
